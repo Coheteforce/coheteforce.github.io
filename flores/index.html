@@ -1,1 +1,362 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Bloom - Menú Botánico Digital</title>
 
+    <meta name="description" content="Descubre el menú exclusivo de Quantum Bloom: Flores Premium, Extractos, Vape Pods y Psicodelia. Calidad y servicio excepcional en Oaxaca.">
+    <meta name="keywords" content="Quantum Bloom, cannabis Oaxaca, flores premium, extractos, vape pods, LSD, Salvia, DMT, kush, indoor, hachís, menú digital">
+    
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.tudominio.com/menu"> <meta property="og:title" content="Quantum Bloom - Menú Botánico Digital">
+    <meta property="og:description" content="Descubre el menú exclusivo de Quantum Bloom: Flores Premium, Extractos, Vape Pods y Psicodelia. Calidad y servicio excepcional en Oaxaca.">
+    <meta property="og:image" content="https://i.imgur.com/your-image-id.jpg"> <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://www.tudominio.com/menu"> <meta property="twitter:title" content="Quantum Bloom - Menú Botánico Digital">
+    <meta property="twitter:description" content="Descubre el menú exclusivo de Quantum Bloom: Flores Premium, Extractos, Vape Pods y Psicodelia. Calidad y servicio excepcional en Oaxaca.">
+    <meta property="twitter:image" content="https://i.imgur.com/your-image-id.jpg"> <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Oswald:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-dark: #0A0A0A;
+            --secondary-dark: #161616;
+            --accent-green: #3DDC84; 
+            --accent-purple: #8B5CF6; 
+            --text-light: #E0E0E0;
+            --text-muted: #888;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0; padding: 0;
+            background: radial-gradient(circle at top right, #1a1a2e 0%, var(--primary-dark) 80%);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER Y NAVEGACIÓN --- */
+        header {
+            width: 100%; padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; top: 0; z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(61, 220, 132, 0.2);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.4rem; color: var(--accent-green);
+            text-shadow: 0 0 10px var(--accent-green);
+            letter-spacing: 2px; text-decoration: none;
+        }
+
+        /* Menú Desktop */
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a {
+            color: var(--text-light); text-decoration: none;
+            font-size: 0.7rem; font-weight: 700; text-transform: uppercase;
+            transition: 0.3s; padding: 5px 8px; border-radius: 4px;
+        }
+
+        /* Menú Hamburguesa Movil */
+        .menu-toggle {
+            display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 1100;
+        }
+        .menu-toggle span {
+            width: 25px; height: 3px; background: var(--accent-green); border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        .mobile-nav {
+            position: fixed; top: 0; right: -100%; width: 70%; height: 100vh;
+            background: var(--secondary-dark); z-index: 1050;
+            display: flex; flex-direction: column; justify-content: center;
+            align-items: center; gap: 25px; transition: 0.4s;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        }
+        .mobile-nav.active { right: 0; }
+        .mobile-nav a {
+            color: white; text-decoration: none; font-size: 1.2rem;
+            font-family: 'Oswald'; text-transform: uppercase; letter-spacing: 2px;
+        }
+
+        @media (max-width: 850px) {
+            .nav-links { display: none; }
+            .menu-toggle { display: flex; }
+        }
+
+        /* --- CONTENEDOR PRINCIPAL --- */
+        .main-container { max-width: 1100px; margin: 0 auto; padding: 100px 20px 40px; }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.6rem; color: var(--accent-green);
+            margin: 60px 0 25px; padding-left: 15px;
+            border-left: 4px solid var(--accent-purple);
+            text-transform: uppercase;
+        }
+
+        /* --- GRID DE PRODUCTOS --- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 15px;
+        }
+
+        .product-card {
+            background: var(--secondary-dark);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 12px; padding: 20px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: 0.3s;
+        }
+
+        .product-card:hover { border-color: var(--accent-green); transform: translateY(-5px); }
+
+        .price-tag { font-family: 'Oswald'; font-size: 1.3rem; color: var(--accent-green); }
+
+        .add-btn {
+            background: var(--accent-purple); color: white; border: none;
+            padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: bold;
+        }
+
+        /* --- CARRITO FLOTANTE --- */
+        .floating-cart-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: var(--accent-green); color: #000;
+            width: 60px; height: 60px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            cursor: pointer; z-index: 2000; box-shadow: 0 0 20px rgba(61, 220, 132, 0.4);
+            font-size: 1.5rem;
+        }
+
+        .cart-badge {
+            position: absolute; top: 0; right: 0;
+            background: var(--accent-purple); color: white;
+            font-size: 0.7rem; padding: 3px 7px; border-radius: 50%;
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.9); display: none;
+            justify-content: center; align-items: center; z-index: 3000;
+            backdrop-filter: blur(10px);
+        }
+
+        .modal-content {
+            background: #111; width: 90%; max-width: 450px;
+            padding: 25px; border-radius: 20px; border: 1px solid var(--accent-purple);
+            max-height: 80vh; overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex; justify-content: space-between; padding: 12px 0;
+            border-bottom: 1px solid #222; font-size: 0.9rem;
+        }
+
+        .checkout-btn {
+            width: 100%; background: var(--accent-green); color: #000;
+            border: none; padding: 15px; border-radius: 10px;
+            font-family: 'Oswald'; font-size: 1.1rem; cursor: pointer; margin-top: 15px;
+        }
+
+        footer { text-align: center; padding: 40px; color: var(--text-muted); font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">QUANTUM BLOOM</a>
+    
+    <nav class="nav-links">
+        <a href="#kush">Kush</a>
+        <a href="#indoor">Indoor</a>
+        <a href="#extractos">Extractos</a>
+        <a href="#vapes">Vapes</a>
+        <a href="#otros">Psicodelia</a>
+    </nav>
+
+    <div class="menu-toggle" id="mobile-toggle" onclick="toggleMobileMenu()">
+        <span></span><span></span><span></span>
+    </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-menu">
+    <a href="#kush" onclick="toggleMobileMenu()">Kush</a>
+    <a href="#indoor" onclick="toggleMobileMenu()">Indoor</a>
+    <a href="#extractos" onclick="toggleMobileMenu()">Extractos</a>
+    <a href="#vapes" onclick="toggleMobileMenu()">Vapes</a>
+    <a href="#otros" onclick="toggleMobileMenu()">Psicodelia</a>
+</nav>
+
+<div class="main-container">
+    <div id="menu-content"></div>
+</div>
+
+<div class="floating-cart-btn" onclick="toggleModal()">
+    🛒 <span class="cart-badge" id="cart-count">0</span>
+</div>
+
+<div class="modal-overlay" id="modal">
+    <div class="modal-content">
+        <h2 style="font-family:'Oswald'; color:var(--accent-green); margin-top:0;">MI PEDIDO</h2>
+        <div id="cart-list"></div>
+        <div id="cart-summary" style="display:none;">
+            <textarea id="notes" style="width:100%; background:#000; color:white; border:1px solid #333; padding:10px; border-radius:8px;" placeholder="Ubicación o notas..."></textarea>
+            <div style="display:flex; justify-content:space-between; margin-top:15px; font-family:'Oswald'; font-size:1.4rem;">
+                <span>TOTAL:</span>
+                <span id="total-price" style="color:var(--accent-green)">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="sendWhatsApp()">PEDIR POR WHATSAPP</button>
+        </div>
+        <button onclick="toggleModal()" style="width:100%; background:none; border:none; color:var(--text-muted); margin-top:15px; cursor:pointer;">Cerrar</button>
+    </div>
+</div>
+
+<footer>&copy; 2026 QUANTUM BLOOM | Tecnología & Elegancia Botánica</footer>
+
+<script>
+    const WHATSAPP_NUMBER = "529518707632"; // Número de WhatsApp sin el "+"
+
+    function toggleMobileMenu() {
+        document.getElementById('mobile-menu').classList.toggle('active');
+    }
+
+    const menuData = [
+        {
+            id: "kush",
+            categoria: "👌🏻 Flor en Cepas y Kush 🥦",
+            items: [
+                {n: "Mango Haze", d: "Premium Oz", p: 700},
+                {n: "Forum", d: "Premium Oz", p: 700},
+                {n: "Scout Cookies", d: "Oz", p: 750},
+                {n: "Amnezia Haze", d: "Oz", p: 750},
+                {n: "Green Monster 🧌", d: "Oz", p: 750},
+                {n: "Velvetnight", d: "Oz M", p: 850},
+                {n: "Velvetnight (Media)", d: "Media Oz M", p: 500},
+                {n: "Purple Boom", d: "Oz M", p: 850},
+                {n: "Amethystfall", d: "Oz M", p: 850},
+                {n: "White Widow 🕷️", d: "Oz M", p: 750},
+                {n: "White Widow (Media)", d: "Media Oz M", p: 400},
+                {n: "Lemon", d: "Oz M", p: 850},
+                {n: "Lemon (Media)", d: "Media Oz M", p: 500}
+            ]
+        },
+        {
+            id: "indoor",
+            categoria: "✨ Flores Indoor 💎",
+            items: [
+                {n: "Holy Cream (1 Bote)", d: "Indoor Especial", p: 3900},
+                {n: "Holy Cream (1/2 Bote)", d: "Indoor Especial", p: 2000},
+                {n: "Holy Cream (1/4 Bote)", d: "Indoor Especial", p: 1100},
+                {n: "Sativa Mexicana", d: "Indoor Nac. Oz", p: 2200},
+                {n: "Mamba Negra", d: "Indoor Nac. Oz", p: 2200}
+            ]
+        },
+        {
+            id: "extractos",
+            categoria: "🔥 Hachís Especial Flow 🔥",
+            items: [
+                {n: "Hachís Sierra (10g)", d: "Orgánico", p: 450},
+                {n: "Hachís Sierra (5g)", d: "Orgánico", p: 300},
+                {n: "Salvia Divinorum 40x", d: "1g Extracto", p: 650},
+                {n: "DMT (1 Viaje)", d: "Dosis Personal", p: 200},
+                {n: "DMT (1 Gramo)", d: "Pureza", p: 850}
+            ]
+        },
+        {
+            id: "vapes",
+            categoria: "🍯 Vape Pods & Prerolls 🍯",
+            items: [
+                {n: "Jungle Boys", d: "American Pod", p: 1000},
+                {n: "Juici Labs", d: "American Pod", p: 1100},
+                {n: "Yaminahua", d: "American Pod", p: 1200},
+                {n: "Antrax (Pantalla)", d: "American Pod", p: 1200},
+                {n: "Pod Nacional (1 pza)", d: "Variedad", p: 750},
+                {n: "Pods Nacionales (2x)", d: "Pack", p: 1200},
+                {n: "Pods Nacionales (3x)", d: "Pack", p: 1700},
+                {n: "Sluggers Preroll", d: "Indoor USA", p: 1150}
+            ]
+        },
+        {
+            id: "otros",
+            categoria: "🎭 Psicodelia 🔮",
+            items: [
+                {n: "LSD 200ug", d: "1 Pieza", p: 200},
+                {n: "Geltabs LSD (1 pza)", d: "200ug", p: 300},
+                {n: "Geltabs LSD (3 pzas)", d: "Pack Especial", p: 750}
+            ]
+        }
+    ];
+
+    let cart = [];
+
+    function renderMenu() {
+        const container = document.getElementById('menu-content');
+        container.innerHTML = menuData.map(cat => `
+            <div id="${cat.id}">
+                <h2 class="section-title">${cat.categoria}</h2>
+                <div class="product-grid">
+                    ${cat.items.map(p => `
+                        <div class="product-card">
+                            <div><h3>${p.n}</h3><p>${p.d}</p></div>
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <span class="price-tag">$${p.p}</span>
+                                <button class="add-btn" onclick="addToCart('${p.n}', ${p.p})">AÑADIR</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        `).join('');
+    }
+
+    function toggleModal() {
+        const m = document.getElementById('modal');
+        m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+    }
+
+    function addToCart(name, price) {
+        cart.push({name, price});
+        updateUI();
+    }
+
+    function removeItem(i) {
+        cart.splice(i, 1);
+        updateUI();
+    }
+
+    function updateUI() {
+        document.getElementById('cart-count').innerText = cart.length;
+        const list = document.getElementById('cart-list');
+        const summary = document.getElementById('cart-summary');
+        if(cart.length === 0) {
+            list.innerHTML = "<p style='text-align:center; color:#555;'>Vacío</p>";
+            summary.style.display = 'none';
+        } else {
+            summary.style.display = 'block';
+            let total = 0;
+            list.innerHTML = cart.map((item, i) => {
+                total += item.price;
+                return `<div class="cart-item"><span>${item.name}</span><span>$${item.price} <button onclick="removeItem(${i})" style="color:red; background:none; border:none; cursor:pointer;">✕</button></span></div>`;
+            }).join('');
+            document.getElementById('total-price').innerText = `$${total}`;
+        }
+    }
+
+    function sendWhatsApp() {
+        let msg = "*PEDIDO QUANTUM BLOOM*\n\n";
+        cart.forEach(item => msg += `• ${item.name} ($${item.price})\n`);
+        msg += `\n*TOTAL: ${document.getElementById('total-price').innerText}*`;
+        const note = document.getElementById('notes').value;
+        if(note) msg += `\n*Nota:* ${note}`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`);
+    }
+
+    renderMenu();
+</script>
+</body>
+</html>
